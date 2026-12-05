@@ -301,20 +301,19 @@
             <!-- 3D Dimensional Search + Date/Guest Card (Yeogi 36657 x PitchFit 3D) -->
             <div class="relative z-10 p-[2.5px] rounded-3xl pf-3d-search-ring">
               <div class="pf-3d-search-inner rounded-[21px] overflow-hidden">
-                <button id="homeSearchPillBtn" type="button" class="w-full flex items-center justify-between gap-3 px-4 py-3 transition text-left hover:bg-blue-50/30">
-                  <div class="flex items-center gap-2.5 min-w-0">
-                    <div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 text-white" style="background:linear-gradient(145deg,#14B8A6,#0064FF);box-shadow:0 4px 10px -2px rgba(0,100,255,0.45),inset 0 1.5px 1px rgba(255,255,255,0.5);">
-                      <i data-lucide="search" class="w-4 h-4"></i>
-                    </div>
-                    <div class="truncate">
-                      <div class="text-sm font-extrabold text-slate-900 truncate">캠핑장, 지역, 노지, 텐트 검색 (4,859곳)</div>
-                      <div id="gearSummaryText" class="text-[11px] font-semibold text-teal-800/80 truncate">스노우피크 어메니티돔 M · 가이라인 자동 계산</div>
-                    </div>
+                <form id="aiSearchForm" class="w-full flex items-center justify-between gap-2 px-3.5 py-2.5">
+                  <div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 text-white" style="background:linear-gradient(145deg,#03C75A,#0D9488);box-shadow:0 4px 10px -2px rgba(3,199,90,0.45),inset 0 1.5px 1px rgba(255,255,255,0.5);">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
                   </div>
-                  <div class="w-8 h-8 rounded-full bg-blue-50 border border-blue-100 flex items-center justify-center shrink-0 shadow-inner">
-                    <i data-lucide="navigation-2" class="w-4 h-4 text-[#0064FF] fill-[#0064FF]"></i>
+                  <div class="flex-1 min-w-0">
+                    <input id="aiSearchInput" type="text" placeholder="예: 부산 강아지 1박, 강원 대형텐트, 운문댐 노지" class="w-full bg-transparent text-sm font-extrabold text-slate-900 placeholder:text-slate-400 focus:outline-none" />
+                    <div id="gearSummaryText" class="text-[10px] font-semibold text-teal-800/80 truncate">스노우피크 어메니티돔 M · 가이라인 자동 계산</div>
                   </div>
-                </button>
+                  <button type="submit" class="px-3 py-1.5 rounded-full text-white text-xs font-extrabold shrink-0 transition hover:brightness-105" style="background:linear-gradient(135deg,#03C75A,#0D9488);">
+                    AI 검색
+                  </button>
+                  <button id="homeSearchPillBtn" type="button" class="hidden" aria-hidden="true"></button>
+                </form>
                 <div class="border-t border-slate-200/80 px-4 py-2.5 flex items-center justify-between gap-2 bg-white/75">
                   <button id="cycleDateBtn" type="button" class="flex items-center gap-1.5 text-xs font-extrabold text-slate-800 hover:text-[#0064FF] transition">
                     <i data-lucide="calendar" class="w-3.5 h-3.5 text-slate-600"></i>
@@ -330,6 +329,17 @@
             </div>
           </div>
                 </div>
+
+          <!-- Naver-style Natural-Language AI Quick Prompts + Live AI Briefing Card -->
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <span class="text-[10px] font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-1 rounded-full shrink-0">AI 브리핑</span>
+            <button data-ai-q="부산 강아지 1박" type="button" class="ai-q-chip pf-3d-pill px-2.5 py-1 rounded-full text-[11px] font-bold text-slate-700 whitespace-nowrap">"부산 강아지 1박"</button>
+            <button data-ai-q="강원 대형 리빙쉘" type="button" class="ai-q-chip pf-3d-pill px-2.5 py-1 rounded-full text-[11px] font-bold text-slate-700 whitespace-nowrap">"강원 대형 리빙쉘"</button>
+            <button data-ai-q="운문댐 무료 노지" type="button" class="ai-q-chip pf-3d-pill px-2.5 py-1 rounded-full text-[11px] font-bold text-slate-700 whitespace-nowrap">"운문댐 무료 노지"</button>
+            <button data-ai-q="삼락 취소표 오픈런" type="button" class="ai-q-chip pf-3d-pill px-2.5 py-1 rounded-full text-[11px] font-bold text-slate-700 whitespace-nowrap">"삼락 취소표 몇시?"</button>
+          </div>
+
+          <div id="aiBriefingCard" class="hidden pf-3d-surface rounded-3xl p-4 border-2 border-emerald-200/80 space-y-3"></div>
 
           <!-- Tactile 3D Floating Origin + Gear + Weather Pills -->
           <div class="flex items-center justify-between gap-2">
@@ -506,6 +516,45 @@
             </div>
             <div id="provinceSubPills" class="flex flex-wrap gap-1.5"></div>
           </div>
+        </section>
+
+        <!-- Naver MyPlace Style: 피치 플레이스 실측 키워드 & 실시간 찐후기 피드 -->
+        <section class="pf-3d-surface rounded-3xl p-4 sm:p-5 space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">네이버 플레이스형 실측 UGC</span>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">방금 올라온 캠퍼 실측 제보 · 키워드 통계</h2>
+            </div>
+            <span class="text-[11px] font-extrabold text-teal-700">+100P 적립</span>
+          </div>
+
+          <!-- Keyword Voting Bars -->
+          <div class="space-y-1.5">
+            <div class="relative h-8 rounded-xl bg-slate-100 overflow-hidden flex items-center justify-between px-3 text-xs font-extrabold">
+              <div class="absolute inset-y-0 left-0 bg-emerald-100/90 rounded-xl" style="width:94%"></div>
+              <span class="relative z-10 text-slate-800">📐 가이라인까지 사이트가 여유로워요</span>
+              <span class="relative z-10 text-emerald-800">94%</span>
+            </div>
+            <div class="relative h-8 rounded-xl bg-slate-100 overflow-hidden flex items-center justify-between px-3 text-xs font-extrabold">
+              <div class="absolute inset-y-0 left-0 bg-teal-100/90 rounded-xl" style="width:89%"></div>
+              <span class="relative z-10 text-slate-800">🚿 온수 개수대·화장실이 쾌적해요</span>
+              <span class="relative z-10 text-teal-800">89%</span>
+            </div>
+            <div class="relative h-8 rounded-xl bg-slate-100 overflow-hidden flex items-center justify-between px-3 text-xs font-extrabold">
+              <div class="absolute inset-y-0 left-0 bg-sky-100/90 rounded-xl" style="width:86%"></div>
+              <span class="relative z-10 text-slate-800">⚡ 동계 600W 차단기 걱정 없어요</span>
+              <span class="relative z-10 text-sky-800">86%</span>
+            </div>
+          </div>
+
+          <!-- Quick Live Review Composer -->
+          <form id="ugcPostForm" class="flex flex-col sm:flex-row gap-2 pt-1">
+            <input id="ugcCampInput" type="text" placeholder="캠핑장/노지명 (예: 밀양 얼음골)" class="sm:w-44 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <input id="ugcTextInput" type="text" placeholder="현장 실측 팁 한 줄 남기기 (+100P)" class="flex-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <button type="submit" class="px-4 py-2 rounded-xl text-white text-xs font-extrabold shrink-0" style="background:linear-gradient(135deg,#03C75A,#0D9488);">제보 등록</button>
+          </form>
+
+          <div id="ugcFeedList" class="space-y-2"></div>
         </section>
 
         <!-- Yeogi-style 최근 본 캠핑장 (3D Elevated Strip) -->
@@ -834,6 +883,38 @@
 
       <!-- TAB 4: POWER CALC + OPEN-RUN CALENDAR + CHECKLIST -->
       <div id="tabTools" class="hidden space-y-6">
+        <!-- 캠핑 예산 · 네이버페이 N빵 정산기 -->
+        <section class="pf-3d-surface rounded-3xl p-4 sm:p-5 space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">네이버페이 스타일 · 1클릭 카톡 정산</span>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">💳 캠핑 예산 · N분의 1 정산기</h2>
+            </div>
+            <button id="copyBudgetBtn" type="button" class="pf-3d-pill px-3 py-1.5 rounded-xl text-xs font-extrabold text-emerald-700">📋 정산 문구 복사</button>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+            <label class="text-[11px] font-bold text-slate-600">사이트비(원)
+              <input id="bgSite" type="number" step="1000" value="55000" class="mt-1 w-full px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-extrabold text-slate-900" />
+            </label>
+            <label class="text-[11px] font-bold text-slate-600">장보기·고기(원)
+              <input id="bgFood" type="number" step="1000" value="85000" class="mt-1 w-full px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-extrabold text-slate-900" />
+            </label>
+            <label class="text-[11px] font-bold text-slate-600">장작·가스(원)
+              <input id="bgFire" type="number" step="1000" value="20000" class="mt-1 w-full px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-extrabold text-slate-900" />
+            </label>
+            <label class="text-[11px] font-bold text-slate-600">유류·통행료(원)
+              <input id="bgGas" type="number" step="1000" value="30000" class="mt-1 w-full px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-extrabold text-slate-900" />
+            </label>
+            <label class="text-[11px] font-bold text-slate-600">인원(명)
+              <input id="bgPeople" type="number" min="1" max="12" value="4" class="mt-1 w-full px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-extrabold text-emerald-700" />
+            </label>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200 flex items-center justify-between gap-2">
+            <div class="text-xs font-bold text-slate-700">총 캠핑 경비 <strong id="bgTotalTxt" class="text-slate-900">190,000원</strong></div>
+            <div class="text-sm sm:text-base font-extrabold text-emerald-800">1인당 <span id="bgPerTxt">47,500원</span></div>
+          </div>
+        </section>
+
         <!-- 초인기 25곳 빈자리 알림 슬롯 & 오픈런 DB (캠빈·캠퍼블 벤치마킹) -->
         <section class="pf-3d-surface rounded-3xl p-4 sm:p-5 space-y-3.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -2009,7 +2090,7 @@ const GOCAMP_RAW = [["데일리랜드",0,"춘천시","강원특별자치도 춘�
         const fits = siteFitsGear(site, state.gear);
         const nightly = camp.price + site.priceDelta;
         const baseTotal = nightly * state.selectedNights;
-        const weatherFee = state.weatherOption ? 4000 : 0;
+        const weatherFee = 0;
         const couponDiscount = state.couponClaimed ? 5000 : 0;
         const grandTotal = Math.max(0, baseTotal + weatherFee - couponDiscount);
 
@@ -2089,7 +2170,7 @@ const GOCAMP_RAW = [["데일리랜드",0,"춘천시","강원특별자치도 춘�
 
               <label class="flex items-center justify-between p-3 rounded-xl bg-sky-50 border border-sky-200 cursor-pointer">
                 <div>
-                  <div class="text-xs font-bold text-sky-900">우천·강풍 안심 환불 케어 (+4,000원)</div>
+                  <div class="text-xs font-bold text-sky-900">우천·강풍 안심 환불 케어 (무료 약정)</div>
                   <div class="text-[11px] text-sky-800">기상특보 또는 강수량 10mm 예보 시 당일에도 100% 자동 환불</div>
                 </div>
                 <input id="weatherOptCheck" type="checkbox" ${state.weatherOption ? "checked" : ""} class="w-5 h-5 accent-teal-700" />
@@ -4630,12 +4711,53 @@ const GOCAMP_RAW = [["데일리랜드",0,"춘천시","강원특별자치도 춘�
             <a href="${nearbyEr}" target="_blank" rel="noopener noreferrer" class="pf-3d-pill py-2 px-2 rounded-xl text-center text-[11px] font-extrabold text-slate-800 hover:text-sky-700">🏥 응급실·약국 ↗</a>
           </div>
         </div>
+
+        <!-- 3. 네이버 쇼핑 연동 · 이 사이트 맞춤 장비 추천 -->
+        <div class="p-3.5 rounded-2xl bg-white border border-emerald-100 space-y-2">
+          <div class="flex items-center justify-between">
+            <div class="text-xs font-extrabold text-slate-900">🛒 이 사이트·동계 맞춤 추천 장비</div>
+            <span class="text-[10px] font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">네이버 쇼핑 최저가 연동</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+            <a href="https://search.shopping.naver.com/search/all?query=%EC%BA%A0%ED%95%91+600W+%EC%A0%80%EC%A0%84%EB%A0%A5+%ED%8C%AC%ED%9E%88%ED%84%B0" target="_blank" rel="noopener noreferrer" class="pf-3d-pill p-2 rounded-xl text-[11px] font-bold text-slate-800 hover:text-emerald-700">🔥 600W 팬히터 ↗</a>
+            <a href="https://search.shopping.naver.com/search/all?query=%EC%BA%A0%ED%95%91+%EB%8D%B0%ED%81%AC+%EC%98%A4%EC%A7%95%EC%96%B4%ED%8C%A9" target="_blank" rel="noopener noreferrer" class="pf-3d-pill p-2 rounded-xl text-[11px] font-bold text-slate-800 hover:text-emerald-700">🪵 데크 오징어팩 ↗</a>
+            <a href="https://search.shopping.naver.com/search/all?query=%EC%BA%A0%ED%95%91+%EC%9D%BC%EC%82%B0%ED%99%94%ED%83%84%EC%86%8C+%EA%B2%BD%EB%B3%B4%EA%B8%B0" target="_blank" rel="noopener noreferrer" class="pf-3d-pill p-2 rounded-xl text-[11px] font-bold text-slate-800 hover:text-emerald-700">🚨 CO 경보기 ↗</a>
+            <a href="https://search.shopping.naver.com/search/all?query=%EC%BA%A0%ED%95%91+%EB%B0%A9%EC%88%98+%EA%B7%B8%EB%9D%BC%EC%9A%B4%EB%93%9C%EC%8B%9C%ED%8A%B8" target="_blank" rel="noopener noreferrer" class="pf-3d-pill p-2 rounded-xl text-[11px] font-bold text-slate-800 hover:text-emerald-700">⛺ 방수 시트 ↗</a>
+          </div>
+        </div>
+
+        <!-- 4. 네이버 풀코스: 1박 2일 자동 여행 타임라인 -->
+        <div class="p-4 rounded-2xl bg-gradient-to-br from-emerald-50/70 via-white to-sky-50/60 border border-emerald-200/80 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-xs sm:text-sm font-extrabold text-slate-900">🗺️ 1박 2일 캠핑 풀코스 자동 일정표</div>
+            <button type="button" class="copy-course-btn pf-3d-pill px-2.5 py-1 rounded-lg text-[10px] font-extrabold text-emerald-700">📋 일정표 복사</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+            <div class="p-2.5 rounded-xl bg-white border border-slate-100 space-y-1">
+              <div class="font-extrabold text-emerald-700">DAY 1 · 출발 & 피칭</div>
+              <div class="text-slate-700">• 12:30 ${regionShort} 하나로마트 장보기</div>
+              <div class="text-slate-700">• 14:00 ${camp.name} 체크인·피칭</div>
+              <div class="text-slate-700">• 18:30 바비큐 · 600W 동계 세팅 · 불멍</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-white border border-slate-100 space-y-1">
+              <div class="font-extrabold text-[#0064FF]">DAY 2 · 주변 관광 & 맛집</div>
+              <div class="text-slate-700">• 10:30 철수 및 LNT 분리수거 완료</div>
+              <div class="text-slate-700">• 11:30 ${tour.spots[0].n} 산책</div>
+              <div class="text-slate-700">• 13:00 ${regionShort} 로컬 해장 맛집</div>
+            </div>
+          </div>
+        </div>
       `;
 
       const simBox = body.querySelector('.pitch-sim-box');
       if (simBox) body.insertBefore(wrap, simBox);
       else body.appendChild(wrap);
 
+      wrap.querySelector('.copy-course-btn')?.addEventListener('click', () => {
+        const txt = `[피치핏 1박 2일 풀코스] ${camp.name}\nDAY1: 12:30 ${regionShort} 하나로마트 → 14:00 체크인·피칭 → 18:30 바비큐·불멍\nDAY2: 10:30 철수 → 11:30 ${tour.spots[0].n} → 13:00 ${regionShort} 로컬 맛집`;
+        if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+        if (typeof showToast === 'function') showToast('1박 2일 풀코스 일정표를 복사했습니다! 단톡방에 붙여넣으세요.');
+      });
       wrap.querySelector('.copy-addr-btn')?.addEventListener('click', () => {
         if (navigator.clipboard) navigator.clipboard.writeText(addr).catch(() => {});
         if (typeof showToast === 'function') showToast(`주소를 복사했습니다: ${addr}`);
@@ -4776,7 +4898,7 @@ const GOCAMP_RAW = [["데일리랜드",0,"춘천시","강원특별자치도 춘�
             <div class="flex items-center justify-between gap-2 mb-2.5">
               <div class="text-xs font-extrabold text-slate-900 flex items-center gap-1.5">
                 <img src="${PICHY_EMOJIS.fit}" alt="" class="w-5 h-5 rounded-md object-contain" />
-                <span>피치 이모지 한줄 후기 스탬프</span>
+                <span>📍 GPS 현장 인증 피치 실측 스탬프</span>
               </div>
               <span class="text-[10px] font-extrabold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full">Lv.3 황금랜턴 · +50P</span>
             </div>
@@ -4880,8 +5002,254 @@ const GOCAMP_RAW = [["데일리랜드",0,"춘천시","강원특별자치도 춘�
     }
 
     
-    // === PRODUCTION ZERO-BUTTON AUTO SERVERLESS SYNC (/api/campsites, /api/camp-photos, /api/weather) ===
-    (async function autoProductionSync() {
+    // === NAVER-STYLE NATURAL-LANGUAGE AI BRIEFING SEARCH ENGINE ===
+    function runPitchAiBriefing(rawQuery) {
+      const q = (rawQuery || '').trim();
+      const card = document.getElementById('aiBriefingCard');
+      if (!q || !card) return;
+
+      const tags = [];
+      const regionAliases = [
+        ['부산','부산'], ['경남','경상남도'], ['밀양','밀양'], ['거제','거제'], ['양산','양산'],
+        ['경북','경상북도'], ['경주','경주'], ['포항','포항'], ['청도','청도'], ['운문댐','운문댐'],
+        ['강원','강원'], ['강릉','강릉'], ['속초','속초'], ['경기','경기'], ['가평','가평'],
+        ['서울','서울'], ['인천','인천'], ['충주','충주'], ['태안','태안'], ['충남','충청남도'],
+        ['충북','충청북도'], ['여수','여수'], ['전남','전라남도'], ['전북','전북'], ['제주','제주'],
+        ['삼락','삼락'], ['대저','대저']
+      ];
+      let matchedRegion = '';
+      for (const [kw, val] of regionAliases) {
+        if (q.includes(kw)) { matchedRegion = val; tags.push('📍 ' + kw); break; }
+      }
+      const wantPet = /강아지|반려|댕댕|애견/.test(q);
+      const wantKids = /아이|키즈|가족|놀이터/.test(q);
+      const wantGlamp = /글램핑|카라반/.test(q);
+      const wantWide = /대형|리빙쉘|광폭|어메니티|쉘터/.test(q);
+      const wantNoji = /노지|무료|차박|운문댐|하류보/.test(q);
+      const wantOpenRun = /취소표|오픈런|빈자리|몇시|예약시간/.test(q);
+      const wantDump = /덤프|오수|급수/.test(q);
+
+      if (wantPet) tags.push('🐾 반려견 동반');
+      if (wantKids) tags.push('☀️ 키즈·가족');
+      if (wantGlamp) tags.push('✨ 글램핑·카라반');
+      if (wantWide) tags.push('📐 대형 텐트·실측 OK');
+      if (wantNoji) tags.push('🌲 무료 노지 187');
+      if (wantOpenRun) tags.push('⏰ 오픈런·취소표 규칙');
+      if (wantDump) tags.push('🚐 덤프·급수 30');
+      if (!tags.length) tags.push('🔍 통합 실측 검색');
+
+      // 1) Open-run / Cancellation query answer
+      if (wantOpenRun && typeof OPENRUN_25 !== 'undefined') {
+        const hits = OPENRUN_25.filter(x => !matchedRegion || x.n.includes(matchedRegion) || x.r.includes(matchedRegion)).slice(0, 3);
+        const list = hits.length ? hits : OPENRUN_25.slice(0, 3);
+        card.classList.remove('hidden');
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold">피치 AI 브리핑</span>
+              ${tags.map(t => `<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-[10px] font-bold">${t}</span>`).join('')}
+            </div>
+            <button type="button" id="closeAiBriefingBtn" class="text-xs font-bold text-slate-400 hover:text-slate-700">닫기 ✕</button>
+          </div>
+          <div class="text-xs sm:text-sm font-bold text-slate-800">
+            요청하신 <strong class="text-emerald-700">"${q}"</strong>에 대한 공식 예약 오픈·취소표 파동 규칙입니다.
+          </div>
+          <div class="space-y-2">
+            ${list.map(x => `
+              <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-xs font-extrabold text-slate-900">${x.n} <span class="text-slate-400 font-semibold">(${x.r})</span></div>
+                  <div class="text-[11px] font-bold text-teal-800 mt-0.5">⏰ ${x.open}</div>
+                  <div class="text-[11px] text-slate-600">💡 ${x.tip}</div>
+                </div>
+                <a href="${x.u}" target="_blank" rel="noopener noreferrer" class="pf-3d-pill px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold text-[#0064FF] shrink-0">예약 ↗</a>
+              </div>
+            `).join('')}
+          </div>
+          <button type="button" id="aiGoToolsBtn" class="w-full py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">25곳 전체 빈자리 알림 설정하기 ›</button>
+        `;
+        document.getElementById('closeAiBriefingBtn')?.addEventListener('click', () => card.classList.add('hidden'));
+        document.getElementById('aiGoToolsBtn')?.addEventListener('click', () => { state.b2cTab = 'tools'; renderAll(); });
+        return;
+      }
+
+      // 2) Free Noji / Wild Camping query answer
+      if (wantNoji && typeof NOJI_SPOTS !== 'undefined') {
+        const hits = NOJI_SPOTS.filter(s => !matchedRegion || (s.name + s.addr + s.region).includes(matchedRegion)).slice(0, 3);
+        const list = hits.length ? hits : NOJI_SPOTS.slice(0, 3);
+        card.classList.remove('hidden');
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold">피치 AI 브리핑</span>
+              ${tags.map(t => `<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-[10px] font-bold">${t}</span>`).join('')}
+            </div>
+            <button type="button" id="closeAiBriefingBtn" class="text-xs font-bold text-slate-400 hover:text-slate-700">닫기 ✕</button>
+          </div>
+          <div class="text-xs sm:text-sm font-bold text-slate-800">
+            검증된 무료 노지·댐 하류 187곳 중 <strong class="text-emerald-700">"${q}"</strong> 맞춤 추천입니다. (현장 표지판·주차장법 준수 필수)
+          </div>
+          <div class="space-y-2">
+            ${list.map(s => `
+              <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-xs font-extrabold text-slate-900">${s.status === 'open' ? '🟢' : s.status === 'caution' ? '🟡' : '🔴'} ${s.name}</div>
+                  <div class="text-[11px] text-slate-500 truncate">${s.addr || s.region}</div>
+                </div>
+                <span class="text-[10px] font-extrabold px-2 py-1 rounded-lg bg-emerald-100 text-emerald-800 shrink-0">${s.toilet ? '화장실 O' : '현장 확인'}</span>
+              </div>
+            `).join('')}
+          </div>
+          <button type="button" id="aiGoNojiBtn" class="w-full py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">무료 노지 187곳 · 덤프 30곳 전체 보기 ›</button>
+        `;
+        document.getElementById('closeAiBriefingBtn')?.addEventListener('click', () => card.classList.add('hidden'));
+        document.getElementById('aiGoNojiBtn')?.addEventListener('click', () => { state.b2cTab = 'noji'; renderAll(); });
+        return;
+      }
+
+      // 3) Standard 4,672 Registered Campsites Natural-Language Match
+      let matches = state.campsites.filter(c => c.active);
+      if (matchedRegion) {
+        const regKey = matchedRegion === '부산' ? ['부산','경상남도','양산','밀양','거제'] : [matchedRegion];
+        matches = matches.filter(c => regKey.some(k => (c.region + ' ' + (c.sigungu || '') + ' ' + (c.address || '') + ' ' + c.name).includes(k)));
+      }
+      if (wantPet) matches = matches.filter(c => c.petFence || c.petFriendly);
+      if (wantKids) matches = matches.filter(c => c.kidsOk);
+      if (wantGlamp) matches = matches.filter(c => c.glampOk || c.caravanOk);
+      if (wantWide) matches = matches.filter(c => campHasFittingSite(c, state.gear));
+      if (!matchedRegion && !wantPet && !wantKids && !wantGlamp && !wantWide) {
+        matches = matches.filter(c => (c.name + ' ' + c.region + ' ' + (c.address || '')).includes(q));
+      }
+      const top3 = matches.slice(0, 3);
+
+      card.classList.remove('hidden');
+      card.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold">피치 AI 브리핑</span>
+            ${tags.map(t => `<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-[10px] font-bold">${t}</span>`).join('')}
+          </div>
+          <button type="button" id="closeAiBriefingBtn" class="text-xs font-bold text-slate-400 hover:text-slate-700">닫기 ✕</button>
+        </div>
+        <div class="text-xs sm:text-sm font-bold text-slate-800">
+          전국 4,672곳 중 조건에 딱 맞는 <strong class="text-emerald-700">${matches.length.toLocaleString()}곳</strong>을 찾았어요.
+        </div>
+        <div class="space-y-2">
+          ${top3.length ? top3.map((c, i) => {
+            const ms = c.sites[0];
+            return `
+              <button type="button" data-open-detail="${c.id}" class="open-detail-btn w-full p-2.5 rounded-2xl bg-slate-50 hover:bg-emerald-50/50 border border-slate-200 flex items-center gap-3 text-left transition">
+                <img src="${c.isRealPhoto ? c.image : [IMG_FOREST, IMG_PET, IMG_OCEAN][i % 3]}" alt="${c.name}" class="w-14 h-14 rounded-xl object-cover shrink-0" />
+                <div class="min-w-0 flex-1">
+                  <div class="text-xs font-extrabold text-slate-900 truncate">${c.name}</div>
+                  <div class="text-[11px] text-slate-500 truncate">${c.region} ${c.sigungu || ''} · ${ms ? ms.w + '×' + ms.d + 'm' : '실측 등록'}</div>
+                  <div class="text-[10px] font-bold text-teal-700 mt-0.5">눌러서 공식 예약·주변 관광·피칭 시뮬레이터 열기 ›</div>
+                </div>
+              </button>
+            `;
+          }).join('') : '<div class="text-xs text-slate-500 p-2">조건에 맞는 야영장이 적어 전체 탐색에서 넓혀보세요.</div>'}
+        </div>
+        <button type="button" id="aiGoExploreAllBtn" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#03C75A] to-teal-600 text-white text-xs font-extrabold shadow-sm">
+          검색 결과 ${matches.length.toLocaleString()}곳 전체 보기 ›
+        </button>
+      `;
+
+      document.getElementById('closeAiBriefingBtn')?.addEventListener('click', () => card.classList.add('hidden'));
+      document.getElementById('aiGoExploreAllBtn')?.addEventListener('click', () => {
+        state.filters.query = matchedRegion === '부산' ? '경상남도' : (matchedRegion || q);
+        state.filters.petFence = wantPet;
+        state.filters.fitOnly = wantWide;
+        state.b2cTab = 'explore';
+        const inp = document.getElementById('searchInput');
+        if (inp) inp.value = state.filters.query;
+        renderAll();
+      });
+    }
+
+    document.getElementById('aiSearchForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = document.getElementById('aiSearchInput')?.value || '';
+      runPitchAiBriefing(val);
+    });
+    document.querySelectorAll('.ai-q-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const q = btn.getAttribute('data-ai-q');
+        const inp = document.getElementById('aiSearchInput');
+        if (inp) inp.value = q;
+        runPitchAiBriefing(q);
+      });
+    });
+
+    
+    // === NAVER FULL-COURSE: LIVE UGC FEED & BUDGET N-SPLIT CALCULATOR ===
+    const ugcItems = [
+      { camp: '청도 운문댐 하류보', user: '창원솔캠러', time: '방금 전 · GPS 인증', pichy: 'noji', text: '솔밭 구역 정상 개방, 화장실 깨끗하고 대형 리빙쉘도 여유 있어요.' },
+      { camp: '함안군 강나루오토캠핑장', user: '부산4인가족', time: '2시간 전 · GPS 인증', pichy: 'fit', text: '11×8m 광폭이라 어메니티돔M + 타프 치고도 아이들 뛰어놀 공간 충분!' },
+      { camp: '부산 삼락생태공원', user: '동계600W장인', time: '어제 · GPS 인증', pichy: 'power', text: '익일 오전 9시 정각 취소표 풀릴 때 바로 잡았습니다. 전기 600W 안정적.' }
+    ];
+    function renderUgcFeed() {
+      const box = document.getElementById('ugcFeedList');
+      if (!box) return;
+      box.innerHTML = ugcItems.map(it => `
+        <div class="p-3 rounded-2xl bg-slate-50/90 border border-slate-200/80 flex items-start gap-2.5">
+          <img src="${(typeof PICHY_EMOJIS !== 'undefined' && PICHY_EMOJIS[it.pichy]) ? PICHY_EMOJIS[it.pichy] : ''}" alt="" class="w-9 h-9 rounded-xl bg-white p-0.5 border border-slate-200 object-contain shrink-0" />
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-slate-900 truncate">${it.camp}</span>
+              <span class="text-[10px] font-bold text-emerald-700 shrink-0">${it.time}</span>
+            </div>
+            <div class="text-xs text-slate-700 mt-0.5 leading-snug">${it.text}</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">${it.user}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+    document.getElementById('ugcPostForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const cInp = document.getElementById('ugcCampInput');
+      const tInp = document.getElementById('ugcTextInput');
+      const cVal = (cInp?.value || '').trim() || '내 방문 캠핑장';
+      const tVal = (tInp?.value || '').trim();
+      if (!tVal) { showToast('현장 실측 팁을 한 줄 입력해 주세요.'); return; }
+      ugcItems.unshift({ camp: cVal, user: '나 (Lv.3 황금랜턴)', time: '방금 전 · GPS 인증', pichy: 'fit', text: tVal });
+      if (cInp) cInp.value = '';
+      if (tInp) tInp.value = '';
+      state.points = (state.points || 3000) + 100;
+      const hp = document.getElementById('headerPoints');
+      if (hp) hp.textContent = state.points.toLocaleString() + 'P';
+      renderUgcFeed();
+      showToast('현장 실측 제보가 등록되었습니다! (+100P 적립)');
+    });
+    renderUgcFeed();
+
+    function updateBudgetCalc() {
+      const s = Number(document.getElementById('bgSite')?.value || 0);
+      const f = Number(document.getElementById('bgFood')?.value || 0);
+      const fi = Number(document.getElementById('bgFire')?.value || 0);
+      const g = Number(document.getElementById('bgGas')?.value || 0);
+      const p = Math.max(1, Number(document.getElementById('bgPeople')?.value || 1));
+      const total = s + f + fi + g;
+      const per = Math.round(total / p);
+      const tEl = document.getElementById('bgTotalTxt');
+      const pEl = document.getElementById('bgPerTxt');
+      if (tEl) tEl.textContent = total.toLocaleString() + '원';
+      if (pEl) pEl.textContent = per.toLocaleString() + '원';
+      return { total, per, p, s, f, fi, g };
+    }
+    ['bgSite','bgFood','bgFire','bgGas','bgPeople'].forEach(id => {
+      document.getElementById(id)?.addEventListener('input', updateBudgetCalc);
+    });
+    document.getElementById('copyBudgetBtn')?.addEventListener('click', () => {
+      const b = updateBudgetCalc();
+      const msg = `[피치핏 캠핑 N빵 정산]\n총 경비: ${b.total.toLocaleString()}원 (사이트 ${b.s.toLocaleString()} + 장보기 ${b.f.toLocaleString()} + 장작 ${b.fi.toLocaleString()} + 유류 ${b.g.toLocaleString()})\n참여 인원: ${b.p}명 → 1인당 ${b.per.toLocaleString()}원`;
+      if (navigator.clipboard) navigator.clipboard.writeText(msg).catch(() => {});
+      showToast(`1인당 ${b.per.toLocaleString()}원 정산 문구를 복사했습니다!`);
+    });
+    updateBudgetCalc();
+
+    
+    // === LIVE VERCEL ZERO-BUTTON AUTO SYNC ===
+    (async function liveVercelAutoSync() {
       if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
       try {
         const r = await fetch('/api/campsites?pageNo=1&numOfRows=500');
